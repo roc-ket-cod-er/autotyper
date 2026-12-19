@@ -1,7 +1,7 @@
 import time
 import pyautogui
 
-from random import uniform, randint
+from random import uniform, randint, choice
 
 test = """Hi, my name is Madhav, and I was looking through your repository and I noticed that it seems like you pushed an API key.
 
@@ -12,13 +12,20 @@ A leaked key allows anyone to use it on your behalf and could cost you a lot of 
 Best,
 Madhav."""
 
-speed = 0.08
+speed = 0.09
 ispeed = speed
 
 pyautogui.PAUSE = 0
 
 print("typing starts in 3 seconds")
 time.sleep(3)
+
+characters = [
+    'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
+    'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
+    'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
+    'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'
+]
 
 def clamp(min, val, max, decimals=3):
     if val < min:
@@ -28,7 +35,7 @@ def clamp(min, val, max, decimals=3):
     return round(val, decimals)
 
 
-def biased_random(val, target, step=None, dec=3, pull=0.25, min=0.04, max=0.15):
+def biased_random(val, target, step=None, dec=3, pull=0.25, min=0.05, max=0.15):
     if step is None:
         step = target/4
 
@@ -37,15 +44,26 @@ def biased_random(val, target, step=None, dec=3, pull=0.25, min=0.04, max=0.15):
 
     return round(val+noise+gravity, dec)
 
-def word_length(char, index):
-    pass
+def word_length(si):
+    words = test.split(" ")
+    ti = 0
+
+    for i in range(len(words)):
+        for _ in range(len(words[i])):
+            ti += 1
+        ti += 1
+
+        if ti >= si:
+            return len(words[i])
 
 for i, char in enumerate(test):
-    if randint(0, 12) == 5 and char != " " and char != "\n":
-        pyautogui.write(char, interval=0)
-        time.sleep(speed)
-        pyautogui.write("\b", interval=0)
-        time.sleep(speed)
+    if randint(0, word_length(i)) == 6 and char != " " and char != "\n":
+        if randint(0, word_length(i)) // 2 == 0:
+            misspelling = choice(characters)
+            pyautogui.write(misspelling, interval=0)
+            time.sleep(speed*2)
+            pyautogui.write("\b", interval=0)
+            time.sleep(speed)
 
     pyautogui.write(char, interval=0)
     print(speed)
