@@ -12,7 +12,7 @@ A leaked key allows anyone to use it on your behalf and could cost you a lot of 
 Best,
 Madhav."""
 
-speed = 0.08
+speed = 0.09
 ispeed = speed
 
 pyautogui.PAUSE = 0
@@ -35,7 +35,7 @@ def clamp(min, val, max, decimals=3):
     return round(val, decimals)
 
 
-def biased_random(val, target, step=None, dec=3, pull=0.25, low=0.05, high=0.14):
+def biased_random(val, target, step=None, dec=4, pull=0.3, low=0.05, high=0.14):
     if step is None:
         step = target/4
 
@@ -57,8 +57,9 @@ def word_length(si):
             return len(words[i])
 
 for i, char in enumerate(test):
-    if randint(0, word_length(i)) == 6 and char != " " and char != "\n":
-        if randint(0, word_length(i)) // 2 == 0:
+    if randint(0, word_length(i)) >= 6 and char != " " and char != "\n":
+        print("thinkies")
+        if randint(-20, -word_length(i)) // 5 == -20:
             misspelling = choice(characters)
             pyautogui.write(misspelling, interval=0)
             time.sleep(speed*2)
@@ -74,5 +75,5 @@ for i, char in enumerate(test):
     if char == " ":
         time.sleep(speed/2)
 
-    elif char == "\n":
-        time.sleep(speed * uniform(1, 6))
+    elif char == "\n" and test[i-1] != "\n":
+        time.sleep(speed * uniform(1, 4))
