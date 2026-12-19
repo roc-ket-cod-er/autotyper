@@ -60,10 +60,8 @@ def word_length(si):
             return len(words[i])
 
 for i, char in enumerate(test):
-    print(word_length(i))
     if randint(0, word_length(i)) >= 4 and char != " " and char != "\n":
         if randint(word_length(i), 30) >= 29:
-            print("thinkies v2")
             misspelling = choice(characters)
             pyautogui.write(misspelling, interval=0)
             time.sleep(speed*2)
@@ -71,7 +69,6 @@ for i, char in enumerate(test):
             time.sleep(speed)
 
     pyautogui.write(char, interval=0)
-    # print(speed)
     
     speed = biased_random(speed, ispeed)
     time.sleep(speed)
