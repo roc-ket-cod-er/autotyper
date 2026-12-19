@@ -21,8 +21,11 @@ for char in test:
     print(speed)
 
     speed += randint(-10, 10) / 1000
-    speed = clamp(0.008, speed, 0.038)
+    speed = clamp(0.008, speed, 0.035)
     time.sleep(speed)
 
     if char == " ":
         time.sleep(speed)
+
+    if char == "\n":
+        time.sleep(speed * randint(1, 8))
