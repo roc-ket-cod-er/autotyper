@@ -1,6 +1,7 @@
 import time
 import pyautogui
 
+from re import split
 from random import uniform, randint, choice
 
 test = """Hi, my name is Madhav, and I was looking through your repository and I noticed that it seems like you pushed an API key.
@@ -21,6 +22,8 @@ print("typing starts in 3 seconds")
 time.sleep(3)
 
 characters = [
+    'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
+    'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
     'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
     'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
     'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
@@ -45,7 +48,7 @@ def biased_random(val, target, step=None, dec=4, pull=0.3, low=0.05, high=0.14):
     return min(max(low, round(val+noise+gravity, dec)), high)
 
 def word_length(si):
-    words = test.split(" ")
+    words = split(' |\n', test)
     ti = 0
 
     for i in range(len(words)):
@@ -57,9 +60,10 @@ def word_length(si):
             return len(words[i])
 
 for i, char in enumerate(test):
-    if randint(0, word_length(i)) >= 6 and char != " " and char != "\n":
-        print("thinkies")
-        if randint(-20, -word_length(i)) // 5 == -20:
+    print(word_length(i))
+    if randint(0, word_length(i)) >= 5 and char != " " and char != "\n":
+        if randint(word_length(i), 25) >= 22:
+            print("thinkies v2")
             misspelling = choice(characters)
             pyautogui.write(misspelling, interval=0)
             time.sleep(speed*2)
@@ -67,7 +71,7 @@ for i, char in enumerate(test):
             time.sleep(speed)
 
     pyautogui.write(char, interval=0)
-    print(speed)
+    # print(speed)
     
     speed = biased_random(speed, ispeed)
     time.sleep(speed)
