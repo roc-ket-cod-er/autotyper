@@ -1,18 +1,17 @@
 import time
 import pyautogui
 
-from random import uniform
+from random import uniform, randint
 
-test = """
-Hi, my name is Madhav, and I was looking through your repository and I noticed that it seems like you pushed an API key.
+test = """Hi, my name is Madhav, and I was looking through your repository and I noticed that it seems like you pushed an API key.
 
 If this is the case, you should probably rotate the key immediately.
 
 A leaked key allows anyone to use it on your behalf and could cost you a lot of money.
 
 Best,
-Madhav.
-"""
+Madhav."""
+
 speed = 0.08
 ispeed = speed
 
@@ -38,8 +37,16 @@ def biased_random(val, target, step=None, dec=3, pull=0.25, min=0.04, max=0.15):
 
     return round(val+noise+gravity, dec)
 
+def word_length(char, index):
+    pass
 
-for char in test:
+for i, char in enumerate(test):
+    if randint(0, 12) == 5 and char != " " and char != "\n":
+        pyautogui.write(char, interval=0)
+        time.sleep(speed)
+        pyautogui.write("\b", interval=0)
+        time.sleep(speed)
+
     pyautogui.write(char, interval=0)
     print(speed)
     
@@ -47,7 +54,7 @@ for char in test:
     time.sleep(speed)
 
     if char == " ":
-        time.sleep(speed)
+        time.sleep(speed/2)
 
-    if char == "\n":
-        time.sleep(speed * uniform(1, 8))
+    elif char == "\n":
+        time.sleep(speed * uniform(1, 6))
