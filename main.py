@@ -61,8 +61,8 @@ def word_length(si):
 
 for i, char in enumerate(test):
     print(word_length(i))
-    if randint(0, word_length(i)) >= 5 and char != " " and char != "\n":
-        if randint(word_length(i), 25) >= 22:
+    if randint(0, word_length(i)) >= 4 and char != " " and char != "\n":
+        if randint(word_length(i), 30) >= 29:
             print("thinkies v2")
             misspelling = choice(characters)
             pyautogui.write(misspelling, interval=0)
@@ -81,3 +81,4 @@ for i, char in enumerate(test):
 
     elif char == "\n" and test[i-1] != "\n":
         time.sleep(speed * uniform(1, 4))
+
