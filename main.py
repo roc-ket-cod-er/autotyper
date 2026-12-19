@@ -1,7 +1,7 @@
 import time
 import pyautogui
 
-from random import randint
+from random import uniform
 
 test = """
 Hi, my name is Madhav, and I was looking through your repository and I noticed that it seems like you pushed an API key.
@@ -14,6 +14,7 @@ Best,
 Madhav.
 """
 speed = 0.08
+ispeed = speed
 
 pyautogui.PAUSE = 0
 
@@ -27,16 +28,26 @@ def clamp(min, val, max, decimals=3):
         val = max
     return round(val, decimals)
 
+
+def biased_random(val, target, step=None, dec=3, pull=0.25, min=0.04, max=0.15):
+    if step is None:
+        step = target/4
+
+    noise = uniform(-step, step)
+    gravity = (target - val) * pull
+
+    return round(val+noise+gravity, dec)
+
+
 for char in test:
     pyautogui.write(char, interval=0)
     print(speed)
-
-    speed += randint(-10, 10) / 1000
-    speed = clamp(0.04, speed, 0.15)
+    
+    speed = biased_random(speed, ispeed)
     time.sleep(speed)
 
     if char == " ":
         time.sleep(speed)
 
     if char == "\n":
-        time.sleep(speed * randint(1, 8))
+        time.sleep(speed * uniform(1, 8))
