@@ -3,10 +3,21 @@ import pyautogui
 
 from random import randint
 
-test = "automatically type this you dumb dumb"
-speed = 0.025
+test = """
+Hi, my name is Madhav, and I was looking through your repository and I noticed that it seems like you pushed an API key.
 
-print("typing starts in 5 seconds")
+If this is the case, you should probably rotate the key immediately.
+
+A leaked key allows anyone to use it on your behalf and could cost you a lot of money.
+
+Best,
+Madhav.
+"""
+speed = 0.08
+
+pyautogui.PAUSE = 0
+
+print("typing starts in 3 seconds")
 time.sleep(3)
 
 def clamp(min, val, max, decimals=3):
@@ -17,11 +28,11 @@ def clamp(min, val, max, decimals=3):
     return round(val, decimals)
 
 for char in test:
-    pyautogui.write(char)
+    pyautogui.write(char, interval=0)
     print(speed)
 
     speed += randint(-10, 10) / 1000
-    speed = clamp(0.008, speed, 0.035)
+    speed = clamp(0.04, speed, 0.15)
     time.sleep(speed)
 
     if char == " ":
