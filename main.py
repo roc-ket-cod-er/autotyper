@@ -1,8 +1,14 @@
+import os
 import time
 import pyautogui
 
 from re import split
 from random import uniform, randint, choice
+from openrouter import OpenRouter
+from dotenv import load_dotenv
+
+load_dotenv()
+api_key = os.environ.get("API_KEY")
 
 test = """Hi, my name is Madhav, and I was looking through your repository and I noticed that it seems like you pushed an API key.
 
@@ -58,6 +64,22 @@ def word_length(si):
 
         if ti >= si:
             return len(words[i])
+
+
+client = OpenRouter(
+    api_key="YOUR_API_KEY",
+    server_url="https://ai.hackclub.com/proxy/v1",
+)
+
+response = client.chat.send(
+    model="qwen/qwen3-32b",
+    messages=[
+        {"role": "user", "content": "Tell me a joke."}
+    ],
+    stream=False,
+)
+
+print(response.choices[0].message.content)
 
 for i, char in enumerate(test):
     if randint(0, word_length(i)) >= 4 and char != " " and char != "\n":
