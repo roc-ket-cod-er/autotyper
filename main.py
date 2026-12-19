@@ -12,7 +12,7 @@ A leaked key allows anyone to use it on your behalf and could cost you a lot of 
 Best,
 Madhav."""
 
-speed = 0.09
+speed = 0.08
 ispeed = speed
 
 pyautogui.PAUSE = 0
@@ -35,14 +35,14 @@ def clamp(min, val, max, decimals=3):
     return round(val, decimals)
 
 
-def biased_random(val, target, step=None, dec=3, pull=0.25, min=0.05, max=0.15):
+def biased_random(val, target, step=None, dec=3, pull=0.25, low=0.05, high=0.14):
     if step is None:
         step = target/4
 
     noise = uniform(-step, step)
     gravity = (target - val) * pull
 
-    return round(val+noise+gravity, dec)
+    return min(max(low, round(val+noise+gravity, dec)), high)
 
 def word_length(si):
     words = test.split(" ")
