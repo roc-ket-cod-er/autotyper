@@ -1,9 +1,28 @@
 import time
 import pyautogui
 
+from random import randint
+
 test = "automatically type this you dumb dumb"
+speed = 0.025
 
 print("typing starts in 5 seconds")
-time.sleep(5)
+time.sleep(3)
 
-pyautogui.write(test, interval=0.1)
+def clamp(min, val, max, decimals=3):
+    if val < min:
+        val = min
+    elif val > max:
+        val = max
+    return round(val, decimals)
+
+for char in test:
+    pyautogui.write(char)
+    print(speed)
+
+    speed += randint(-10, 10) / 1000
+    speed = clamp(0.008, speed, 0.038)
+    time.sleep(speed)
+
+    if char == " ":
+        time.sleep(speed)
