@@ -115,6 +115,7 @@ for i, char in enumerate(text):
             if cursor > 0:
                 cursor -= 1
                 del clean_text[cursor]
+            pyautogui.press('backspace')
 
             if text[i-1] == "\b":
                 time.sleep(0.065)
@@ -124,7 +125,7 @@ for i, char in enumerate(text):
         elif char == "\a":
             if cursor > 0:
                 cursor -= 1
-                pyautogui.press('left')
+            pyautogui.press('left')
             if text[i-1] == "\a":
                 time.sleep(0.065)
             else:
@@ -133,7 +134,7 @@ for i, char in enumerate(text):
         elif char == "\v":
             if cursor < len(clean_text):
                 cursor += 1
-                pyautogui.press('right')
+            pyautogui.press('right')
             if text[i-1] == "\v":
                 time.sleep(0.065)
             else:
@@ -151,7 +152,7 @@ text = client.chat.send(
                 "Use '\\b', '\\a', and '\\d' to go move around in the user's text to fix all grammar and spelling mistakes."
                 "IMPORTANT: Every time you use '\\a' to move left and insert/fix a letter, you MUST use the same number of '\\d' "
                 "characters to move the caret back to the end of the word before typing the next letter or space. "
-                "Output ONLY the raw typed sequence. Your cursor starts at the very first character."
+                "Output ONLY the raw typed sequence. Your cursor starts at the very last character."
             )
         },
         {"role": "user", "content": f"Fix my writing: {"".join(clean_text)}"}
@@ -159,57 +160,60 @@ text = client.chat.send(
     stream=False,
 ).choices[0].message.content
 
-text = text.replace(r"\b", "\b").replace(r'\a', '\a').replace(r'\d', '\v')
+if not text:
+    print("Pass 2 returned no edits: skipping.")
+else:
+    text = text.replace(r"\b", "\b").replace(r'\a', '\a').replace(r'\d', '\v')
+    cursor = len(clean_text)
+    
+    print("RAW:", repr(text))
 
-clean_text = []
-cursor = 0
+    for i, char in enumerate(text):
+        if not char in ["\b", "\a", "\v"]:
+            clean_text.insert(cursor, char)
+            cursor += 1
 
-print("RAW:", repr(text))
+            pyautogui.write(char, interval=0)
+            speed = biased_random(speed, ispeed)
+            time.sleep(speed)
 
-for i, char in enumerate(text):
-    if not char in ["\b", "\a", "\v"]:
-        clean_text.insert(cursor, char)
-        cursor += 1
+            if char == " ":
+                time.sleep(speed/2)
 
-        pyautogui.write(char, interval=0)
-        speed = biased_random(speed, ispeed)
-        time.sleep(speed)
+            elif char == "\n" and text[i-1] != "\n":
+                time.sleep(speed * uniform(1, 4))
 
-        if char == " ":
-            time.sleep(speed/2)
+            elif char in [".", ",", ";"]:
+                time.sleep(speed * uniform(1, 3))
+        else:
+            if char == "\b":
+                if cursor > 0:
+                    cursor -= 1
+                    del clean_text[cursor]
+                    
+                pyautogui.press('backspace')
 
-        elif char == "\n" and text[i-1] != "\n":
-            time.sleep(speed * uniform(1, 4))
+                if text[i-1] == "\b":
+                    time.sleep(0.065)
+                else:
+                    time.sleep(0.2)
 
-        elif char in [".", ",", ";"]:
-            time.sleep(speed * uniform(1, 3))
-    else:
-        if char == "\b":
-            if cursor > 0:
-                cursor -= 1
-                del clean_text[cursor]
-
-            if text[i-1] == "\b":
-                time.sleep(0.065)
-            else:
-                time.sleep(0.2)
-
-        elif char == "\a":
-            if cursor > 0:
-                cursor -= 1
+            elif char == "\a":
+                if cursor > 0:
+                    cursor -= 1
                 pyautogui.press('left')
-            if text[i-1] == "\a":
-                time.sleep(0.065)
-            else:
-                time.sleep(0.2)
+                if text[i-1] == "\a":
+                    time.sleep(0.065)
+                else:
+                    time.sleep(0.2)
 
-        elif char == "\v":
-            if cursor < len(clean_text):
-                cursor += 1
+            elif char == "\v":
+                if cursor < len(clean_text):
+                    cursor += 1
                 pyautogui.press('right')
-            if text[i-1] == "\v":
-                time.sleep(0.065)
-            else:
-                time.sleep(0.2)
+                if text[i-1] == "\v":
+                    time.sleep(0.065)
+                else:
+                    time.sleep(0.2)
 
-print("".join(clean_text))
+    print("".join(clean_text))
