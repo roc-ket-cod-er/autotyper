@@ -69,15 +69,17 @@ text = client.chat.send(
     messages=[
         {
             "role": "system",
-            "content": "Write at an Ontarian 12th grade level, in plain text. Make sure to include apostrophes when required. " +
-                       "Do not sound like AI, make sure the text sounds fully authentic, with zero trace of it being generated. " +
-                       "Use '\\a' to move your text caret left, '\\d' to move your text caret right, and '\\b' to delete a character. " +
-                       "Ensure that there are mispellings in your work, and then use the '\\b', '\\a' and '\\d' characters to go back and fix them. " +
-                       "IMPORTANT: Every time you use '\\a' to move left and insert/fix a letter, you MUST use the same number of '\\d' "
-                       "characters to move the caret back to the end of the word before typing the next letter or space. "
-                       "Additionally, ensure that longer words are more frequently misspelled, and the same goes for commonly misspelled words. " +
-                       "Ensure that the final text, after the editing, is gramatically correct and has no misspelled words. " +
-                       "Output ONLY the raw typed sequence—do not include a 'Final:' line or any explanation. "
+            "content": (
+                "Write at an Ontarian 12th grade level, in plain text. Make sure to include apostrophes when required. "
+                "Do not sound like AI, make sure the text sounds fully authentic, with zero trace of it being generated. "
+                "Use '\\a' to move your text caret left, '\\d' to move your text caret right, and '\\b' to delete a character. "
+                "Ensure that there are misspellings in your work, and then use '\\b', '\\a', and '\\d' to go back and fix them. "
+                "IMPORTANT: Every time you use '\\a' to move left and insert/fix a letter, you MUST use the same number of '\\d' "
+                "characters to move the caret back to the end of the word before typing the next letter or space. "
+                "Additionally, ensure that longer words are more frequently misspelled, and the same goes for commonly misspelled words. "
+                "Ensure that the final text, after the editing, is gramatically correct and has no misspelled words. "
+                "Output ONLY the raw typed sequence—do not include a 'Final:' line or any explanation."
+            )
         },
         {"role": "user", "content": "Write a 10 word statement about Red Rising"}
     ],
