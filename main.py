@@ -10,14 +10,7 @@ from dotenv import load_dotenv
 load_dotenv()
 api_key = os.environ.get("API_KEY")
 
-text = """Hi, my name is Madhav, and I was looking through your repository and I noticed that it seems like you pushed an API key.
-
-If this is the case, you should probably rotate the key immediately.
-
-A leaked key allows anyone to use it on your behalf and could cost you a lot of money.
-
-Best,
-Madhav."""
+text = """It's a wonderful day!"""
 
 speed = 0.09
 ispeed = speed
@@ -71,32 +64,47 @@ client = OpenRouter(
     server_url="https://ai.hackclub.com/proxy/v1",
 )
 
-# text = client.chat.send(
-#     model="deepseek/deepseek-v4.1-flash-1214:tee",
-#     messages=[
-#         {"role": "system", "content": "Write at a 11th grade level."},
-#         {"role": "user", "content": "Write me a 100-word paragraph comparing hamlet and harry potter."}
-#     ],
-#     stream=False,
-# ).choices[0].message.content
+text = client.chat.send(
+    model="deepseek/deepseek-v4.1-flash-1214:tee",
+    messages=[
+        {
+            "role": "system",
+            "content": "Write at an Ontarian 12th grade level, in plain text. Make sure to include apostrophes when required. " +
+                       "Do not sound like AI, make sure the text sounds fully authentic, with zero trace of it being generated. " +
+                       "Ensure that there are relatively frequent mispellings in your work, and then use the '\\b' characters to go back and fix them. " +
+                       "Additionally, ensure that longer words are more frequently misspelled, and the same goes for commonly misspelled words. " +
+                       "Ensure that the final text, after the editing, is gramatically correct and has no misspelled words."
+        },
+        {"role": "user", "content": "Write a 50 word statement about Harry Potter"}
+    ],
+    stream=False,
+).choices[0].message.content
+
+text = text.replace(r"\b", "\b")
 
 for i, char in enumerate(text):
-    if randint(0, word_length(i)) >= 4 and char != " " and char != "\n":
-        if randint(word_length(i), 30) >= 29:
-            misspelling = choice(characters)
-            pyautogui.write(misspelling, interval=0)
-            time.sleep(speed*2)
-            pyautogui.write("\b", interval=0)
-            time.sleep(speed)
+    # if randint(0, word_length(i)) >= 4 and char != " " and char != "\n" and char != "\b":
+    #     if randint(word_length(i), 35) >= 34:
+    #         misspelling = choice(characters)
+    #         pyautogui.write(misspelling, interval=0)
+    #         time.sleep(speed*2)
+    #         pyautogui.write("\b", interval=0)
+    #         time.sleep(speed)
 
     pyautogui.write(char, interval=0)
-    
-    speed = biased_random(speed, ispeed)
-    time.sleep(speed)
 
-    if char == " ":
-        time.sleep(speed/2)
+    if char != "\b":
+        speed = biased_random(speed, ispeed)
+        time.sleep(speed)
 
-    elif char == "\n" and text[i-1] != "\n":
-        time.sleep(speed * uniform(1, 4))
+        if char == " ":
+            time.sleep(speed/2)
+
+        elif char == "\n" and text[i-1] != "\n":
+            time.sleep(speed * uniform(1, 4))
+    else:
+        if text[i-1] == "\b":
+            time.sleep(0.05)
+        else:
+            time.sleep(0.2)
 
