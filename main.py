@@ -142,8 +142,9 @@ for i, char in enumerate(text):
 
 print("".join(clean_text))
 
+
 text = client.chat.send(
-    model="deepseek/deepseek-v4.1-flash-1214:tee",
+    model="anthropic/claude-haiku-5.5",
     messages=[
         {
             "role": "system",
@@ -165,7 +166,7 @@ if not text:
 else:
     text = text.replace(r"\b", "\b").replace(r'\a', '\a').replace(r'\d', '\v')
     cursor = len(clean_text)
-    
+
     print("RAW:", repr(text))
 
     for i, char in enumerate(text):
@@ -190,7 +191,6 @@ else:
                 if cursor > 0:
                     cursor -= 1
                     del clean_text[cursor]
-                    
                 pyautogui.press('backspace')
 
                 if text[i-1] == "\b":
