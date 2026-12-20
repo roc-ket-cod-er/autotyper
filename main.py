@@ -76,7 +76,7 @@ text = client.chat.send(
                        "Additionally, ensure that longer words are more frequently misspelled, and the same goes for commonly misspelled words. " +
                        "Ensure that the final text, after the editing, is gramatically correct and has no misspelled words."
         },
-        {"role": "user", "content": "Write a 10 word statement about Harry Potter"}
+        {"role": "user", "content": "Write a 10 word statement about Red Rising"}
     ],
     stream=False,
 ).choices[0].message.content
@@ -98,7 +98,6 @@ for i, char in enumerate(text):
 
     if not char in ["\b", "\a", "\v"]:
         clean_text.insert(i+offset, char)
-        print("".join(clean_text))
 
         pyautogui.write(char, interval=0)
         speed = biased_random(speed, ispeed)
@@ -114,22 +113,30 @@ for i, char in enumerate(text):
             time.sleep(speed * uniform(1, 3))
     else:
         if char == "\b":
+            print("bkspace")
+            offset -= 1
+            del clean_text[i+offset]
             pyautogui.write(char, interval=0)
             if text[i-1] == "\b":
                 time.sleep(0.05)
             else:
                 time.sleep(0.2)
+
         elif char == "\a":
-            offset -= 1
             pyautogui.press('left')
             if text[i-1] == "\a":
                 time.sleep(0.05)
             else:
                 time.sleep(0.2)
+            offset -= 2
+            print("left")
+
         elif char == "\v":
-            offset += 1
             pyautogui.press('right')
             if text[i-1] == "\v":
                 time.sleep(0.05)
             else:
                 time.sleep(0.2)
+            print("right")
+
+    print("".join(clean_text))
