@@ -73,8 +73,11 @@ text = client.chat.send(
                        "Do not sound like AI, make sure the text sounds fully authentic, with zero trace of it being generated. " +
                        "Use '\\a' to move your text caret left, '\\d' to move your text caret right, and '\\b' to delete a character. " +
                        "Ensure that there are mispellings in your work, and then use the '\\b', '\\a' and '\\d' characters to go back and fix them. " +
+                       "IMPORTANT: Every time you use '\\a' to move left and insert/fix a letter, you MUST use the same number of '\\d' "
+                       "characters to move the caret back to the end of the word before typing the next letter or space. "
                        "Additionally, ensure that longer words are more frequently misspelled, and the same goes for commonly misspelled words. " +
-                       "Ensure that the final text, after the editing, is gramatically correct and has no misspelled words."
+                       "Ensure that the final text, after the editing, is gramatically correct and has no misspelled words. " +
+                       "Output ONLY the raw typed sequence—do not include a 'Final:' line or any explanation. "
         },
         {"role": "user", "content": "Write a 10 word statement about Red Rising"}
     ],
@@ -83,21 +86,15 @@ text = client.chat.send(
 
 text = text.replace(r"\b", "\b").replace(r'\a', '\a').replace(r'\d', '\v')
 
-clean_text = ["", "", "", "", "", ""]
-offset = 0
+clean_text = []
+cursor = 0
+
+print("RAW:", repr(text))
 
 for i, char in enumerate(text):
-    # if randint(0, word_length(i)) >= 4 and char != " " and char != "\n" and char != "\b":
-    #     if randint(word_length(i), 35) >= 34:
-    #         misspelling = choice(characters)
-    #         pyautogui.write(misspelling, interval=0)
-    #         time.sleep(speed*2)
-    #         pyautogui.write("\b", interval=0)
-    #         time.sleep(speed)
-
-
     if not char in ["\b", "\a", "\v"]:
-        clean_text.insert(i+offset, char)
+        clean_text.insert(cursor, char)
+        cursor += 1
 
         pyautogui.write(char, interval=0)
         speed = biased_random(speed, ispeed)
@@ -113,30 +110,33 @@ for i, char in enumerate(text):
             time.sleep(speed * uniform(1, 3))
     else:
         if char == "\b":
-            print("bkspace")
-            offset -= 1
-            del clean_text[i+offset]
-            pyautogui.write(char, interval=0)
+            if cursor > 0:
+                cursor -= 1
+                del clean_text[cursor]
+                pyautogui.press("backspace")
+
             if text[i-1] == "\b":
                 time.sleep(0.05)
             else:
                 time.sleep(0.2)
 
         elif char == "\a":
-            pyautogui.press('left')
+            if cursor > 0:
+                cursor -= 1
+                pyautogui.press('left')
             if text[i-1] == "\a":
                 time.sleep(0.05)
             else:
                 time.sleep(0.2)
-            offset -= 2
             print("left")
 
         elif char == "\v":
-            pyautogui.press('right')
+            if cursor < len(clean_text):
+                cursor += 1
+                pyautogui.press('right')
             if text[i-1] == "\v":
                 time.sleep(0.05)
             else:
                 time.sleep(0.2)
-            print("right")
 
     print("".join(clean_text))
