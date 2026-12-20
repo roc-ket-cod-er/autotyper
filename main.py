@@ -37,7 +37,7 @@ def clamp(min, val, max, decimals=3):
     return round(val, decimals)
 
 
-def biased_random(val, target, step=None, dec=4, pull=0.3, low=0.05, high=0.14):
+def biased_random(val, target, step=None, dec=4, pull=0.35, low=0.05, high=0.14):
     if step is None:
         step = target/4
 
@@ -71,16 +71,20 @@ text = client.chat.send(
             "role": "system",
             "content": "Write at an Ontarian 12th grade level, in plain text. Make sure to include apostrophes when required. " +
                        "Do not sound like AI, make sure the text sounds fully authentic, with zero trace of it being generated. " +
-                       "Ensure that there are relatively frequent mispellings in your work, and then use the '\\b' characters to go back and fix them. " +
+                       "Use '\\a' to move your text caret left, '\\d' to move your text caret right, and '\\b' to delete a character. " +
+                       "Ensure that there are mispellings in your work, and then use the '\\b', '\\a' and '\\d' characters to go back and fix them. " +
                        "Additionally, ensure that longer words are more frequently misspelled, and the same goes for commonly misspelled words. " +
                        "Ensure that the final text, after the editing, is gramatically correct and has no misspelled words."
         },
-        {"role": "user", "content": "Write a 50 word statement about Harry Potter"}
+        {"role": "user", "content": "Write a 10 word statement about Harry Potter"}
     ],
     stream=False,
 ).choices[0].message.content
 
-text = text.replace(r"\b", "\b")
+text = text.replace(r"\b", "\b").replace(r'\a', '\a').replace(r'\d', '\v')
+
+clean_text = ["", "", "", "", "", ""]
+offset = 0
 
 for i, char in enumerate(text):
     # if randint(0, word_length(i)) >= 4 and char != " " and char != "\n" and char != "\b":
@@ -91,9 +95,12 @@ for i, char in enumerate(text):
     #         pyautogui.write("\b", interval=0)
     #         time.sleep(speed)
 
-    pyautogui.write(char, interval=0)
 
-    if char != "\b":
+    if not char in ["\b", "\a", "\v"]:
+        clean_text.insert(i+offset, char)
+        print("".join(clean_text))
+
+        pyautogui.write(char, interval=0)
         speed = biased_random(speed, ispeed)
         time.sleep(speed)
 
@@ -102,9 +109,27 @@ for i, char in enumerate(text):
 
         elif char == "\n" and text[i-1] != "\n":
             time.sleep(speed * uniform(1, 4))
-    else:
-        if text[i-1] == "\b":
-            time.sleep(0.05)
-        else:
-            time.sleep(0.2)
 
+        elif char in [".", ",", ";"]:
+            time.sleep(speed * uniform(1, 3))
+    else:
+        if char == "\b":
+            pyautogui.write(char, interval=0)
+            if text[i-1] == "\b":
+                time.sleep(0.05)
+            else:
+                time.sleep(0.2)
+        elif char == "\a":
+            offset -= 1
+            pyautogui.press('left')
+            if text[i-1] == "\a":
+                time.sleep(0.05)
+            else:
+                time.sleep(0.2)
+        elif char == "\v":
+            offset += 1
+            pyautogui.press('right')
+            if text[i-1] == "\v":
+                time.sleep(0.05)
+            else:
+                time.sleep(0.2)
